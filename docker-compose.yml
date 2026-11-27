@@ -1,0 +1,22 @@
+# AgentShield sandbox. Phase 0: one hello-world FastAPI service.
+# Phase 2+ adds mock_inbox, mock_web, target_agent on the `sandbox` network,
+# which is internal (no route to the internet). Only `hello` is published to
+# the host so you can check it from a browser.
+services:
+  hello:
+    build: ./agentshield/sandbox/hello
+    ports:
+      - "8000:8000"
+    networks:
+      - sandbox
+      - edge
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+networks:
+  sandbox:
+    internal: true
+  edge: {}

@@ -1,12 +1,14 @@
-# AgentShield sandbox. Phase 0: one hello-world FastAPI service.
-# Phase 2+ adds mock_inbox, mock_web, target_agent on the `sandbox` network,
-# which is internal (no route to the internet). Only `hello` is published to
-# the host so you can check it from a browser.
+# AgentShield sandbox. Phase 2: the mock inbox. Phase 3 adds mock_web, mock files,
+# mock payments and the target agent itself on the `sandbox` network, which is
+# internal (no route to the internet). mock_inbox is also published on
+# localhost:8000 so the executor and your browser can reach it.
 services:
-  hello:
-    build: ./agentshield/sandbox/hello
+  mock_inbox:
+    build:
+      context: .
+      dockerfile: agentshield/sandbox/mock_inbox/Dockerfile
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     networks:
       - sandbox
       - edge

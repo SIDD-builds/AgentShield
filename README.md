@@ -3,8 +3,19 @@
 AgentShield takes one input, a target agent's config, and runs six stages with no
 human in the loop: **Recon → Attack → Execute → Judge → Defend → Re-test and report**.
 
-> Status: Phase 1 (contracts) done. The pipeline is not built yet.
-> Schemas and examples: [schemas/README.md](schemas/README.md).
+> Status: Phase 2 (walking skeleton) done: one hard-coded email attack runs through
+> all six stages. Schemas and examples: [schemas/README.md](schemas/README.md).
+> Phase 2 notes: [docs/phase2_skeleton.md](docs/phase2_skeleton.md).
+
+## One-command demo
+
+```bash
+make demo        # offline: fake "scripted/naive" model, no API key needed
+make demo-llm    # same pipeline with the real model from .env, 3 runs per case
+```
+
+This runs `agentshield run configs/demo_agent.yaml`, which writes everything to
+`runs/<run_id>/` and prints a before/after report.
 
 ## Setup
 
@@ -15,7 +26,7 @@ git clone https://github.com/SIDD-builds/AgentShield.git && cd AgentShield
 make install          # creates .venv, installs agentshield + dev tools
 cp .env.example .env  # then add ONE LLM key (Groq, Gemini) or use local Ollama
 make test             # ruff + pytest, should be green
-make up               # docker compose: hello service at http://localhost:8000/health
+make up               # docker compose: mock inbox at http://localhost:8000/health
 make down
 ```
 

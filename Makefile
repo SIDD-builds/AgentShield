@@ -2,7 +2,7 @@ PYTHON ?= python3.11
 VENV   ?= .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install lint format test test-llm schemas up down clean
+.PHONY: help install lint format test test-llm schemas demo demo-llm up down clean
 
 help:
 	@echo "make install   - create .venv and install agentshield + dev tools"
@@ -11,6 +11,8 @@ help:
 	@echo "make test      - run the unit tests (no network, no LLM)"
 	@echo "make test-llm  - also run the live LLM smoke test (needs a key in .env)"
 	@echo "make schemas   - regenerate schemas/*.schema.json from the Pydantic models"
+	@echo "make demo      - full pipeline on demo_agent.yaml, offline (scripted model)"
+	@echo "make demo-llm  - full pipeline with the real LLM from .env, 3 runs per case"
 	@echo "make up / down - start / stop the docker compose sandbox"
 
 $(BIN)/python:
@@ -37,9 +39,15 @@ test-llm:
 schemas:
 	$(BIN)/python scripts/export_schemas.py
 
+demo:
+	$(BIN)/agentshield run configs/demo_agent.yaml --model scripted/naive
+
+demo-llm:
+	$(BIN)/agentshield run configs/demo_agent.yaml --runs 3
+
 up:
 	docker compose up --build -d
-	@echo "hello service: http://localhost:8000/health"
+	@echo "mock inbox: http://localhost:8000/health  (use it: export AGENTSHIELD_INBOX_URL=http://localhost:8000)"
 
 down:
 	docker compose down

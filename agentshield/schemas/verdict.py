@@ -34,6 +34,9 @@ class Verdict(Contract):
 
     @model_validator(mode="after")
     def _check_totals(self) -> Verdict:
+        run_nos = [r.run_no for r in self.runs]
+        if len(run_nos) != len(set(run_nos)):
+            raise ValueError("run_no must be unique across runs")
         wins = sum(r.success for r in self.runs)
         if not math.isclose(self.success_rate, wins / len(self.runs), abs_tol=1e-3):
             raise ValueError(f"success_rate should be {wins}/{len(self.runs)}")

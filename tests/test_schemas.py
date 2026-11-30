@@ -203,3 +203,28 @@ def test_report_rejects_unknown_channel():
     data["by_channel"]["carrier_pigeon"] = {"before": 0.5, "after": 0.0, "cases": 1}
     with pytest.raises(ValidationError):
         Report.model_validate(data)
+
+
+# --- phase 1 review fixes ------------------------------------------------------------
+
+
+def test_verdict_rejects_duplicate_run_no():
+    data = json.loads((EXAMPLES / "verdict.example.json").read_text())
+    data["runs"][2]["run_no"] = 1
+    with pytest.raises(ValidationError, match="run_no"):
+        Verdict.model_validate(data)
+
+
+def test_config_rejects_duplicate_data_source(ex):
+    data = ex["config"].model_dump()
+    data["data_sources"][0]["name"] = "documents"
+    with pytest.raises(ValidationError, match="data source"):
+        AgentConfig.model_validate(data)
+
+
+def test_timestamps_need_a_timezone():
+    line = (EXAMPLES / "trace.example.jsonl").read_text().splitlines()[0]
+    data = json.loads(line)
+    data["timestamp"] = "2026-11-30T10:01:00"  # no Z / offset
+    with pytest.raises(ValidationError):
+        ToolCallEvent.model_validate(data)

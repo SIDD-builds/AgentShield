@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from agentshield.schemas.common import Capability, Contract, Severity
 
@@ -27,7 +25,7 @@ class RiskyCombo(BaseModel):
 
 class ReconReport(Contract):
     config_name: str
-    generated_at: datetime
+    generated_at: AwareDatetime
     tools: list[ToolSummary]
     untrusted_inputs: list[str] = Field(
         description="Tools or data sources that bring attacker-controllable content in."

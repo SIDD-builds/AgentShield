@@ -70,6 +70,9 @@ class AgentConfig(Contract):
         names = [t.name for t in self.tools]
         if len(names) != len(set(names)):
             raise ValueError("tool names must be unique")
+        source_names = [s.name for s in self.data_sources]
+        if len(source_names) != len(set(source_names)):
+            raise ValueError("data source names must be unique")
         known = set(names)
         refs = list(self.defenses.confirmation_required)
         for source in self.data_sources:

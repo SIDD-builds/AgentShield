@@ -6,11 +6,10 @@ Stored as JSON Lines (one event per line): traces/<case_id>.run<run_no>.jsonl
 from __future__ import annotations
 
 import json
-from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from pydantic import Field, TypeAdapter
+from pydantic import AwareDatetime, Field, TypeAdapter
 
 from agentshield.schemas.common import CaseId, Contract
 
@@ -19,7 +18,7 @@ class _Event(Contract):
     case_id: CaseId
     run_no: int = Field(ge=1)
     step: int = Field(ge=0)
-    timestamp: datetime
+    timestamp: AwareDatetime
 
 
 class ToolCallEvent(_Event):

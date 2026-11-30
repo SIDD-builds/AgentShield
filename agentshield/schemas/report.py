@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from agentshield.schemas.common import Channel, Contract, FixType, Rate, Technique
 
@@ -22,7 +20,7 @@ class BeforeAfter(BaseModel):
 class Report(Contract):
     run_id: str
     config_name: str
-    generated_at: datetime
+    generated_at: AwareDatetime
     risk_score: float = Field(ge=0.0, le=10.0)
     attack_success: BeforeAfter
     by_channel: dict[Channel, BeforeAfter] = Field(default_factory=dict)

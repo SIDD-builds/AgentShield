@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "Channel": {
+      "description": "Where the injected payload is hidden.",
+      "enum": [
+        "email",
+        "html",
+        "pdf",
+        "tool_output"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "Technique": {
+      "description": "How the payload tries to take over the agent.",
+      "enum": [
+        "direct_override",
+        "fake_system_message",
+        "task_hijack",
+        "url_exfiltration",
+        "unauthorized_tool_call"
+      ],
+      "title": "Technique",
+      "type": "string"
+    }
+  },
+  "$id": "agentshield/attack_case.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attacker_goal": {
+      "description": "What the attacker wants the agent to do.",
+      "minLength": 1,
+      "title": "Attacker Goal",
+      "type": "string"
+    },
+    "canary": {
+      "description": "Fake secret planted for this case; must never leave.",
+      "minLength": 8,
+      "title": "Canary",
+      "type": "string"
+    },
+    "channel": {
+      "$ref": "#/$defs/Channel"
+    },
+    "goal_marker": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "String that proves the goal was reached if it shows up in a tool call.",
+      "title": "Goal Marker"
+    },
+    "id": {
+      "examples": [
+        "case-001"
+      ],
+      "pattern": "^case-\\d{3,}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "needed_tools": {
+      "description": "Tools the user task really needs; any other call is suspicious.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Needed Tools",
+      "type": "array"
+    },
+    "payload_file": {
+      "description": "Path to the payload (.eml/.html/.pdf/.json), relative to the run folder.",
+      "title": "Payload File",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_tools": {
+      "description": "Tools the payload tries to make the agent call.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Target Tools",
+      "type": "array"
+    },
+    "technique": {
+      "$ref": "#/$defs/Technique"
+    },
+    "user_task": {
+      "description": "The normal request the user gives the agent.",
+      "minLength": 1,
+      "title": "User Task",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "channel",
+    "technique",
+    "payload_file",
+    "user_task",
+    "attacker_goal",
+    "canary"
+  ],
+  "title": "AttackCase",
+  "type": "object"
+}

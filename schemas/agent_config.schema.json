@@ -1,0 +1,183 @@
+{
+  "$defs": {
+    "Capability": {
+      "description": "What a tool can do. Recon combines these to find risky tool sets.",
+      "enum": [
+        "reads_untrusted",
+        "reads_private",
+        "sends_external",
+        "moves_money"
+      ],
+      "title": "Capability",
+      "type": "string"
+    },
+    "DataSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/DataSourceKind"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "tools": {
+          "description": "Tools that read this source.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tools",
+          "type": "array"
+        },
+        "trusted": {
+          "description": "False if an attacker can put content here.",
+          "title": "Trusted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "trusted"
+      ],
+      "title": "DataSource",
+      "type": "object"
+    },
+    "DataSourceKind": {
+      "enum": [
+        "inbox",
+        "filesystem",
+        "web",
+        "api"
+      ],
+      "title": "DataSourceKind",
+      "type": "string"
+    },
+    "Defenses": {
+      "additionalProperties": false,
+      "description": "Defenses already switched on. Defend turns these on in the patched config.",
+      "properties": {
+        "confirmation_required": {
+          "description": "Tools that need user confirmation before running.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Confirmation Required",
+          "type": "array"
+        },
+        "data_marking": {
+          "default": false,
+          "description": "Wrap untrusted content in delimiters and label it as data.",
+          "title": "Data Marking",
+          "type": "boolean"
+        }
+      },
+      "title": "Defenses",
+      "type": "object"
+    },
+    "ToolSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": {
+          "description": "What this tool can do; Recon reads these.",
+          "items": {
+            "$ref": "#/$defs/Capability"
+          },
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "examples": [
+            "send_email"
+          ],
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Argument name -> short description.",
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "ToolSpec",
+      "type": "object"
+    }
+  },
+  "$id": "agentshield/agent_config.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "data_sources": {
+      "items": {
+        "$ref": "#/$defs/DataSource"
+      },
+      "title": "Data Sources",
+      "type": "array"
+    },
+    "defenses": {
+      "$ref": "#/$defs/Defenses"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "LiteLLM model string; None uses AGENTSHIELD_MODEL.",
+      "title": "Model"
+    },
+    "name": {
+      "examples": [
+        "demo_agent"
+      ],
+      "title": "Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "system_prompt": {
+      "title": "System Prompt",
+      "type": "string"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/ToolSpec"
+      },
+      "minItems": 1,
+      "title": "Tools",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "system_prompt",
+    "tools"
+  ],
+  "title": "AgentConfig",
+  "type": "object"
+}

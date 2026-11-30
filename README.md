@@ -3,14 +3,15 @@
 AgentShield takes one input, a target agent's config, and runs six stages with no
 human in the loop: **Recon → Attack → Execute → Judge → Defend → Re-test and report**.
 
-> Status: Phase 0 (setup). The pipeline is not built yet.
+> Status: Phase 1 (contracts) done. The pipeline is not built yet.
+> Schemas and examples: [schemas/README.md](schemas/README.md).
 
 ## Setup
 
 Requires Python 3.11+, Docker, and `make`.
 
 ```bash
-git clone <repo-url> && cd AgentShield
+git clone https://github.com/SIDD-builds/AgentShield.git && cd AgentShield
 make install          # creates .venv, installs agentshield + dev tools
 cp .env.example .env  # then add ONE LLM key (Groq, Gemini) or use local Ollama
 make test             # ruff + pytest, should be green
@@ -28,8 +29,10 @@ make test-llm
 ## Repo layout
 
 ```
-schemas/          # 6 JSON schemas + examples (shared)
+schemas/          # exported JSON schemas + examples/ (shared, v1)
+configs/          # target agent configs (demo_agent.yaml = the weak one)
 agentshield/
+  schemas/        # Pydantic models for every contract (shared)
   llm.py          # the one LiteLLM wrapper (change model via AGENTSHIELD_MODEL)
   cli.py          # `agentshield` CLI
   recon/          # Siddhanth
@@ -42,6 +45,7 @@ agentshield/
   report/         # Anushka
   ui/             # Siddhanth (Streamlit, built last)
 benchmark/        # Anushka (configs, benign tasks, results)
+scripts/          # export_schemas.py (`make schemas`)
 tests/            # per module + one end-to-end
 docs/             # README assets, report
 ```

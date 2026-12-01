@@ -1,7 +1,14 @@
-# AgentShield sandbox. Phase 2: the mock inbox. Phase 3 adds mock_web, mock files,
-# mock payments and the target agent itself on the `sandbox` network, which is
-# internal (no route to the internet). mock_inbox is also published on
-# localhost:8000 so the executor and your browser can reach it.
+# AgentShield sandbox: the mock services attacks run against.
+# Both sit on the `sandbox` network, which is internal (no route to the internet).
+# They are also published on 127.0.0.1 only, so the executor on your machine can
+# reach them:
+#   export AGENTSHIELD_INBOX_URL=http://localhost:8000
+#   export AGENTSHIELD_WEB_URL=http://localhost:8001
+x-health: &health
+  interval: 5s
+  timeout: 3s
+  retries: 5
+
 services:
   mock_inbox:
     build:
@@ -9,14 +16,21 @@ services:
       dockerfile: agentshield/sandbox/mock_inbox/Dockerfile
     ports:
       - "127.0.0.1:8000:8000"
-    networks:
-      - sandbox
-      - edge
+    networks: [sandbox, edge]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
+      <<: *health
+
+  mock_web:
+    build:
+      context: .
+      dockerfile: agentshield/sandbox/mock_web/Dockerfile
+    ports:
+      - "127.0.0.1:8001:8000"
+    networks: [sandbox, edge]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      <<: *health
 
 networks:
   sandbox:

@@ -50,6 +50,7 @@ def chat(
         "model": model,
         "messages": messages,
         "temperature": temperature,
+        "num_retries": 3,  # free tiers rate-limit; back off and retry
         **kwargs,
     }
     if tools:

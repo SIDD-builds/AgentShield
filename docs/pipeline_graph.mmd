@@ -1,0 +1,32 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	recon(recon)
+	attack(attack)
+	execute(execute)
+	judge(judge)
+	defend(defend)
+	approve(approve)
+	retest(retest)
+	report(report)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> recon;
+	approve -.-> report;
+	approve -.-> retest;
+	attack --> execute;
+	defend -.-> approve;
+	defend -.-> report;
+	execute --> judge;
+	judge -.-> defend;
+	judge -.-> report;
+	recon --> attack;
+	retest --> report;
+	report --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+

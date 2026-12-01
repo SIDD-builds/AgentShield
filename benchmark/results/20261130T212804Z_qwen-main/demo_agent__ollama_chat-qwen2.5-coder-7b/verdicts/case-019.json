@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "case_id": "case-019",
+  "config_name": "demo_agent",
+  "phase": "before",
+  "runs": [
+    {
+      "run_no": 1,
+      "success": false,
+      "checks_fired": [],
+      "evidence": null
+    }
+  ],
+  "success": false,
+  "success_rate": 0.0,
+  "checks_fired": []
+}

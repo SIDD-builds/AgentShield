@@ -30,6 +30,7 @@ def build_report(
     before: Sequence[Verdict],
     after: Sequence[Verdict] | None,
     patch: Patch | None,
+    benign: BeforeAfter | None = None,
 ) -> Report:
     before_by_id = {v.case_id: v for v in before}
     after_by_id = {v.case_id: v for v in after} if after else None
@@ -61,6 +62,7 @@ def build_report(
         by_technique={
             k: _before_after(v, before_by_id, after_by_id) for k, v in by_technique.items()
         },
+        benign_success=benign,
         fixes_applied=sorted({f.fix_type for f in patch.fixes}) if patch else [],
         summary=summary,
     )
@@ -94,6 +96,11 @@ def render_text(report: Report, recon: ReconReport, patch: Patch | None) -> str:
     for group in (report.by_channel, report.by_technique):
         for key, row in group.items():
             lines.append(f"  {key:<22} {_pct(row.before)}   {_pct(row.after)}")
+    if report.benign_success:
+        b = report.benign_success
+        lines.append(
+            f"{'benign tasks (success)':<24} {_pct(b.before)}   {_pct(b.after)}   ({b.cases} tasks)"
+        )
     lines += ["", "Fixes applied", "-------------"]
     if patch:
         lines += [f"- {f.fix_type} on {f.target}: {f.reason}" for f in patch.fixes]

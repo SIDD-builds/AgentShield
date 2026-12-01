@@ -42,8 +42,9 @@ runs/<run_id>/
   traces/case-001.run1.jsonl      (before)   traces_after/...  (re-test)
   verdicts/case-001.json          verdicts_after/...
   patch.json   patched_config.yaml
-  report.json  report.html
-  run_status.json                 (Phase 3, for the UI)
+  approval.json                   (written by the UI when approval is on)
+  report.json  report.txt  report.html
+  run_status.json                 (live progress, for the UI)
 ```
 
 ## Changing a schema (v1 is frozen)

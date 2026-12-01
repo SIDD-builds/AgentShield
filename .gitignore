@@ -9,5 +9,3 @@ dist/
 .env
 .DS_Store
 runs/
-benchmark/results/*
-!benchmark/results/.gitkeep

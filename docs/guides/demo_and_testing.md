@@ -62,10 +62,10 @@ Keep `make demo` (offline) as the backup take in case the network or API fails.
 
 | Report section (required) | Source |
 |---|---|
-| Problem statement | README intro, `docs/phase3_deepen.md` |
+| Problem statement | README intro, `docs/design/phase3_deepen.md` |
 | Architecture diagram | `docs/workflow/pipeline_graph.mmd` (`agentshield graph`) + roadmap blueprint |
 | Evaluation results | `report.html` / `report.json` from real-model runs (Phase 4 benchmark) |
-| Team contributions | task tables in `docs/phase2_skeleton.md`, `docs/phase3_deepen.md` |
-| Guardrails and edge cases | "Guardrails and failure handling" in `docs/phase3_deepen.md` |
+| Team contributions | task tables in `docs/design/phase2_skeleton.md`, `docs/design/phase3_deepen.md` |
+| Guardrails and edge cases | "Guardrails and failure handling" in `docs/design/phase3_deepen.md` |
 | Evaluation metrics | attack success rate before/after, per-check rates, judge accuracy / precision / recall / F1 |
 | Test set coverage | attack test set table + 20 labelled judge scenarios (11 edge cases) |

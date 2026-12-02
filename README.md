@@ -45,7 +45,7 @@ Real model (qwen2.5-coder 7B via Ollama, 1 run per case), all three defenses:
 Ablation on demo_agent, real model: least privilege alone 70%, data marking alone 30%,
 confirmation gates alone 10%, all three **0%**. The judge agrees with hand labels on 19 of
 20 traces (95%, recall 100%). Offline (deterministic) numbers and every table:
-[docs/phase4_evaluate.md](docs/phase4_evaluate.md) · raw outputs in `benchmark/results/`.
+[docs/design/phase4_evaluate.md](docs/design/phase4_evaluate.md) · raw outputs in `benchmark/results/`.
 
 ## Quick start
 
@@ -89,24 +89,41 @@ runs against it.
 ## Repo layout
 
 ```
-agentshield/      recon/ attack/ sandbox/ target_agent/ judge/ defend/ report/ ui/
-                  orchestrator.py (LangGraph) · benchmark.py · benign.py · llm.py · cli.py
-schemas/          7 JSON contracts + examples (every stage reads/writes only these)
-configs/          demo (weak), medium, hardened target agents
-benchmark/        benign_tasks/ · judge_eval/ (20 hand-labelled traces) · results/
-docs/             architecture, workflow export, phase notes, demo guide, viva prep
-report/           the project report (PDF + source)
-automation/        n8n workflow (scheduled + webhook scans) and the API image
-tests/            98 tests incl. end-to-end, run in CI on every PR
+agentshield/          the Python package
+  recon/              1. finds risky tool combinations, risk score
+  attack/             2. payload library, file builders, case generator
+  sandbox/            3. mock inbox, web, files, payments; executor
+  target_agent/          the agent under test, its mock tools, the offline model
+  judge/              4. three rule checks, judge accuracy
+  defend/             5. fixes and config patches
+  report/             6. text, JSON and HTML reports
+  schemas/               Pydantic contracts between stages
+  ui/                    Streamlit app
+  orchestrator.py        LangGraph pipeline
+  cli.py, api.py         command line, HTTP API used by n8n
+  benchmark.py, benign.py, status.py, llm.py
+automation/           n8n workflow (JSON), API image, how to run it
+benchmark/            benign tasks, labelled judge set, benchmark results
+configs/              target agents: demo (weak), medium, hardened
+docs/
+  architecture.svg
+  design/             notes per phase, evaluation tables
+  guides/             demo and manual testing
+  viva/               question bank, preparation
+  workflow/           LangGraph pipeline export
+report/               project report (PDF and HTML source)
+schemas/              the same contracts as JSON Schema, with examples
+scripts/              schema export, submission ZIP builder
+tests/                98 tests incl. end-to-end, run in CI on every PR
 ```
 
 ## Docs
 
-[Demo & manual testing](docs/demo_and_testing.md) ·
-[demo video script](docs/demo_script.md) ·
-[evaluation](docs/phase4_evaluate.md) ·
-[design: phase 3](docs/phase3_deepen.md) · [phase 2](docs/phase2_skeleton.md) ·
-[schemas](schemas/README.md) · [viva prep](docs/viva_questions.md) ·
+[Demo & manual testing](docs/guides/demo_and_testing.md) ·
+[demo video script](docs/guides/demo_script.md) ·
+[evaluation](docs/design/phase4_evaluate.md) ·
+[design: phase 3](docs/design/phase3_deepen.md) · [phase 2](docs/design/phase2_skeleton.md) ·
+[schemas](schemas/README.md) · [viva prep](docs/viva/viva_questions.md) ·
 [n8n automation](automation/README.md) · [workflow exports](docs/workflow/)
 
 ## Team

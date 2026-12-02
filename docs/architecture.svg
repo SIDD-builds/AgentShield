@@ -100,7 +100,7 @@
 
   <!-- sandbox -->
   <rect x="452" y="350" width="508" height="150" rx="12" fill="#ffffff" stroke="#eb6834" stroke-width="1.6"/>
-  <text x="468" y="372" class="h">SANDBOX · Docker, internal network, no internet</text>
+  <text x="468" y="372" class="h">SANDBOX · mock tools + fake secrets (services in memory or Docker)</text>
   <rect x="468" y="384" width="148" height="100" rx="8" fill="#fff7f3" stroke="#f3b79c"/>
   <text x="542" y="406" text-anchor="middle" class="t">Target agent</text>
   <text x="542" y="426" text-anchor="middle" class="s">tool-calling loop</text>
@@ -122,7 +122,7 @@
 
   <!-- LLM -->
   <rect x="24" y="350" width="402" height="150" rx="12" fill="#ffffff" stroke="#c9c8c1"/>
-  <text x="40" y="372" class="h">LLM · one LiteLLM wrapper (outside the sandbox)</text>
+  <text x="40" y="372" class="h">LLM · one LiteLLM wrapper (real or scripted model)</text>
   <text x="40" y="398" class="s">Groq · Gemini · Ollama (qwen2.5-coder, llama3.2)</text>
   <text x="40" y="416" class="s">scripted/naive: offline, deterministic, for CI and demos</text>
   <text x="40" y="444" class="s">Used by: the target agent's brain · optional LLM attack</text>

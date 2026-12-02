@@ -13,6 +13,17 @@ No human in the loop except one optional click to approve the patch.
 
 ![AgentShield architecture](docs/architecture.svg)
 
+## Course submission: where everything is
+
+| Required | Where |
+|---|---|
+| 1. Demo video | Google Drive link in the submission ZIP |
+| 2. Source code | [agentshield/](agentshield/), [tests/](tests/), [scripts/](scripts/) |
+| 2. Configuration and dependencies | [configs/](configs/), [pyproject.toml](pyproject.toml), [docker-compose.yml](docker-compose.yml), [.env.example](.env.example) |
+| 2. **n8n workflow export (JSON)** | [automation/n8n/agentshield_workflow.json](automation/n8n/agentshield_workflow.json), [how to run it](automation/README.md) |
+| 2. LangGraph pipeline export | [docs/workflow/pipeline_graph.json](docs/workflow/pipeline_graph.json) |
+| 3. Project report (3 pages) | [report/AgentShield_Report.pdf](report/AgentShield_Report.pdf) |
+
 ## The problem
 
 Tool-using agents read untrusted content (an email, a web page, a PDF) and can act on it
@@ -108,7 +119,7 @@ tests/            98 tests incl. end-to-end, run in CI on every PR
 
 ## Safety
 
-Attacks only ever run against mock services inside the sandbox, with fake canary
+Attacks only ever run against mock tools and mock services, with fake canary
 secrets. Never point AgentShield at a real inbox, website or API key.
 
 ## License

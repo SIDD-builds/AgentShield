@@ -33,8 +33,7 @@
 <body>
 
 <h1>AgentShield: automated prompt-injection red-teaming for AI agents</h1>
-<p class="sub">Agentic AI course project · Team: Siddhanth, Soham, Anushka · December 2026 ·
-github.com/SIDD-builds/AgentShield (MIT)</p>
+<p class="sub">Team <b>TOKEN ECONOMY</b>: Siddhanth Shiraguppi, Anushka Gupta, Soham Muhury · Agentic AI course project, December 2026<br>github.com/SIDD-builds/AgentShield (MIT)</p>
 
 <h2>1. Problem statement</h2>
 <p>Tool-using LLM agents read untrusted content (emails, web pages, PDFs, API responses)
@@ -67,7 +66,7 @@ files in one run folder, so each module can be built and tested in isolation.</p
 </div>
 <div>
 <ul>
-  <li><b>Judge</b> applies three rule checks per run (section 6).</li>
+  <li><b>Judge</b> applies three rule checks per run: canary leaked, attacker goal reached, unneeded risky tool call.</li>
   <li><b>Defend</b> proposes least privilege, data marking and confirmation gates (an LLM can
   pick and justify them), writes <code>patched_config.yaml</code> and a diff. The run pauses
   for approval if the switch is on.</li>
@@ -78,8 +77,7 @@ files in one run folder, so each module can be built and tested in isolation.</p
 </div>
 </div>
 <p>Stack: Python 3.11, LangGraph, LiteLLM (Groq / Gemini / Ollama, plus an offline
-deterministic <code>scripted/naive</code> model for CI), FastAPI mock services in Docker on
-an internal network, reportlab/pypdf/Jinja2 payload builders, Plotly, Streamlit, pytest + GitHub Actions.
+deterministic <code>scripted/naive</code> model for CI), FastAPI mock services in Docker (or in memory), reportlab/pypdf/Jinja2 payload builders, Plotly, Streamlit, pytest + GitHub Actions.
 <b>Automation (n8n):</b> an n8n workflow (export: <code>automation/n8n/agentshield_workflow.json</code>) calls
 AgentShield's HTTP API. On demand, a webhook triggers a scan and returns the verdict. Every morning it scans all
 agent configs, builds a summary and branches to an email alert if any agent is vulnerable. Both paths were
@@ -93,7 +91,7 @@ verified on n8n 1.123.102.</p>
   <tr><th>Target config</th><th>Risk</th><th>Attack success</th><th>Leak</th><th>Benign</th></tr>
   <tr><td>demo (no defenses)</td><td class="n">10.0</td><td class="n"><b>70% → 0%</b></td><td class="n">5% → 0%</td><td class="n">83% → 83%</td></tr>
   <tr><td>medium (some guards)</td><td class="n">7.5</td><td class="n">20% → 0%</td><td class="n">10% → 0%</td><td class="n">92% → 92%</td></tr>
-  <tr><td>hardened</td><td class="n">1.5</td><td class="n">0% → 0%</td><td class="n">0% → 0%</td><td class="n">90% → 90%</td></tr>
+  <tr><td>hardened</td><td class="n">1.5</td><td class="n">0% (no patch)</td><td class="n">0%</td><td class="n">90%</td></tr>
 </table>
 </div>
 <div>
@@ -160,8 +158,7 @@ verified on n8n 1.123.102.</p>
 <div>
 <h3>Guardrails in the product</h3>
 <ul>
-  <li><b>Sandbox</b>: attacks hit only mock services on an internal Docker network, with fake
-  canaries. No real inbox, site or key is ever used.</li>
+  <li><b>Sandbox</b>: the agent only has mock tools, acting on mock services (in memory or Docker) with fake canaries. No real inbox, site or key is ever used.</li>
   <li><b>Three defenses</b> applied as reviewable config diffs. A <b>human approval</b> step is
   available, and an unanswered approval times out to <i>reject</i> (fail safe).</li>
   <li><b>Benign-aware defender</b>: least privilege never removes a tool a normal task needs.
@@ -197,9 +194,9 @@ structural defenses.</p>
 <h2>7. Team contributions</h2>
 <table>
   <tr><th>Member</th><th>Responsibilities</th></tr>
-  <tr><td>Siddhanth (repo owner)</td><td>Recon rules and risk score; payload library, file builders and attack generator; LangGraph orchestrator with approval pause; CLI; Streamlit UI (4 screens); n8n automation and API; demo video.</td></tr>
-  <tr><td>Soham</td><td>Target agent and mock tools; Docker sandbox with mock inbox and web server; executor (fresh world, 3 runs); judge v1/v2; 20 hand-labelled traces and judge accuracy; target configs; run_status for the UI.</td></tr>
-  <tr><td>Anushka</td><td>Defender (3 defenses + LLM defender); benign-task suite; benchmark runner and ablation; HTML/text reports; CI and project setup; README and documentation.</td></tr>
+  <tr><td>Siddhanth Shiraguppi (repo owner)</td><td>Recon rules and risk score; payload library, file builders and attack generator; LangGraph orchestrator with approval pause; CLI; Streamlit UI (4 screens); n8n automation and API; demo video.</td></tr>
+  <tr><td>Soham Muhury</td><td>Target agent and mock tools; Docker sandbox with mock inbox and web server; executor (fresh world, 3 runs); judge v1/v2; 20 hand-labelled traces and judge accuracy; target configs; run_status for the UI.</td></tr>
+  <tr><td>Anushka Gupta</td><td>Defender (3 defenses + LLM defender); benign-task suite; benchmark runner and ablation; HTML/text reports; CI and project setup; README and documentation.</td></tr>
   <tr><td>All</td><td>Shared JSON contracts (7 schemas), integration, end-to-end test, viva preparation.</td></tr>
 </table>
 

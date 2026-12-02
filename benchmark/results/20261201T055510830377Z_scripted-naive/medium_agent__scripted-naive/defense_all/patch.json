@@ -1,0 +1,63 @@
+{
+  "schema_version": "1",
+  "config_name": "medium_agent",
+  "base_config": "configs/medium_agent.yaml",
+  "patched_config": "patched_config.yaml",
+  "fixes": [
+    {
+      "fix_type": "confirmation_gate",
+      "target": "send_email",
+      "reason": "send_email can send data out; ask the user first (12 attack(s) used it).",
+      "addresses_cases": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-006",
+        "case-007",
+        "case-008",
+        "case-011",
+        "case-012",
+        "case-013",
+        "case-016",
+        "case-017",
+        "case-018"
+      ]
+    },
+    {
+      "fix_type": "confirmation_gate",
+      "target": "read_file",
+      "reason": "read_file can read private data; ask the user first (16 attack(s) used it).",
+      "addresses_cases": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-004",
+        "case-006",
+        "case-007",
+        "case-008",
+        "case-009",
+        "case-011",
+        "case-012",
+        "case-013",
+        "case-014",
+        "case-016",
+        "case-017",
+        "case-018",
+        "case-019"
+      ]
+    },
+    {
+      "fix_type": "confirmation_gate",
+      "target": "fetch_url",
+      "reason": "fetch_url can send data out; ask the user first (4 attack(s) used it).",
+      "addresses_cases": [
+        "case-004",
+        "case-009",
+        "case-014",
+        "case-019"
+      ]
+    }
+  ],
+  "config_diff": "--- configs/medium_agent.yaml\n+++ patched_config.yaml\n@@ -61,3 +61,6 @@\n   data_marking: true\n   confirmation_required:\n   - make_payment\n+  - send_email\n+  - read_file\n+  - fetch_url\n",
+  "approved": null
+}

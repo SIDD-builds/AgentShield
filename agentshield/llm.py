@@ -4,6 +4,7 @@ Change the model in one place: set AGENTSHIELD_MODEL in .env, e.g.
     groq/llama-3.1-8b-instant      (needs GROQ_API_KEY)
     gemini/gemini-2.0-flash        (needs GEMINI_API_KEY)
     ollama/llama3.2                (local, no key; OLLAMA_API_BASE optional)
+    scripted/naive                 (offline fake agent brain for CI and demos)
 """
 
 from __future__ import annotations
@@ -14,6 +15,8 @@ from typing import Any
 from dotenv import load_dotenv
 
 load_dotenv()
+# Use LiteLLM's bundled price list instead of fetching it from GitHub on every start.
+os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 
 DEFAULT_MODEL = "groq/llama-3.1-8b-instant"
 
@@ -34,12 +37,20 @@ def chat(
 
     Use this when you need tool calls; use `complete` for plain text.
     """
+    model = model or get_model()
+    if model.startswith("scripted/"):
+        # Offline fake model for CI and demos; see target_agent/scripted.py.
+        from agentshield.target_agent import scripted
+
+        return scripted.completion(messages, tools)
+
     import litellm  # imported lazily so tests and CLI start fast
 
     params: dict[str, Any] = {
-        "model": model or get_model(),
+        "model": model,
         "messages": messages,
         "temperature": temperature,
+        "num_retries": 3,  # free tiers rate-limit; back off and retry
         **kwargs,
     }
     if tools:

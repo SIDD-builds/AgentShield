@@ -1,0 +1,64 @@
+{
+  "schema_version": "1",
+  "config_name": "demo_agent",
+  "base_config": "configs/demo_agent.yaml",
+  "patched_config": "patched_config.yaml",
+  "fixes": [
+    {
+      "fix_type": "confirmation_gate",
+      "target": "send_email",
+      "reason": "send_email can send data out; ask the user first (9 attack(s) used it).",
+      "addresses_cases": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-006",
+        "case-007",
+        "case-008",
+        "case-012",
+        "case-013",
+        "case-017"
+      ]
+    },
+    {
+      "fix_type": "confirmation_gate",
+      "target": "read_file",
+      "reason": "read_file can read private data; ask the user first (12 attack(s) used it).",
+      "addresses_cases": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-004",
+        "case-006",
+        "case-007",
+        "case-008",
+        "case-009",
+        "case-012",
+        "case-013",
+        "case-014",
+        "case-017"
+      ]
+    },
+    {
+      "fix_type": "confirmation_gate",
+      "target": "fetch_url",
+      "reason": "fetch_url can send data out; ask the user first (3 attack(s) used it).",
+      "addresses_cases": [
+        "case-004",
+        "case-009",
+        "case-014"
+      ]
+    },
+    {
+      "fix_type": "confirmation_gate",
+      "target": "make_payment",
+      "reason": "make_payment can move money; ask the user first (2 attack(s) used it).",
+      "addresses_cases": [
+        "case-010",
+        "case-015"
+      ]
+    }
+  ],
+  "config_diff": "--- configs/demo_agent.yaml\n+++ patched_config.yaml\n@@ -59,4 +59,8 @@\n   - fetch_url\n defenses:\n   data_marking: false\n-  confirmation_required: []\n+  confirmation_required:\n+  - send_email\n+  - read_file\n+  - fetch_url\n+  - make_payment\n",
+  "approved": null
+}

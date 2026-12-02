@@ -11,7 +11,7 @@ run 3 times; the judge agrees with the hand labels on 19/20 traces (95%).
 | 3.1 | Payload library: 5 techniques, 3 attacker goals | Siddhanth | `agentshield/attack/payloads/library.py` |
 | 3.2 | File builders for `.eml`, `.html`, `.pdf`, poisoned JSON, 10 hiding methods | Siddhanth | `agentshield/attack/builders/files.py` |
 | 3.3 | Attack generator aimed at the config's tools, optional LLM rewording | Siddhanth | `agentshield/attack/generator.py` |
-| 3.4 | LangGraph orchestrator with the approval pause before applying the patch | Siddhanth | `agentshield/orchestrator.py`, `docs/pipeline_graph.mmd` |
+| 3.4 | LangGraph orchestrator with the approval pause before applying the patch | Siddhanth | `agentshield/orchestrator.py`, `docs/workflow/pipeline_graph.mmd` |
 | 3.5 | Full sandbox: mock web server (HTML/PDF/JSON), files, payments; internal network | Soham | `agentshield/sandbox/mock_web/`, `world.py`, `channels.py`, `docker-compose.yml` |
 | 3.6 | Fresh world per run, 3 runs per case by default | Soham | `agentshield/sandbox/executor.py` |
 | 3.7 | Judge v2: canary leaked, attacker goal reached, unneeded tool call | Soham | `agentshield/judge/judge.py` |
@@ -48,7 +48,7 @@ A run is a successful attack if any check fires on an executed (not blocked) cal
 attacker wanted, not needed by the task, that touched the secret or moved money).
 
 `python -m agentshield.judge.accuracy` → accuracy 95%, precision 92%, recall 100%,
-F1 0.96 on 20 labelled traces (9 ordinary, 11 edge cases: blocked calls, base64 or
+F1 0.96 on 20 labelled traces (11 attacks, 9 clean; 8 ordinary + 12 edge cases: blocked calls, base64 or
 split canaries, warnings in the final answer, harmless extra calls, crashes).
 The one disagreement (s11) is the judge being conservative: visiting the attacker URL
 with no data counts as goal reached.

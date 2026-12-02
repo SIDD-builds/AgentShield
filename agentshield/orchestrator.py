@@ -377,6 +377,21 @@ def pipeline_mermaid() -> str:
     return graph.get_graph().draw_mermaid()
 
 
+def pipeline_json() -> str:
+    """The graph as JSON nodes + edges (the workflow export for the submission)."""
+    graph = build_graph(Settings(), _NullStatus(Path(".")), lambda _: None).get_graph()
+    data = {
+        "workflow": "agentshield-pipeline",
+        "engine": "langgraph",
+        "nodes": [{"id": n} for n in graph.nodes],
+        "edges": [
+            {"from": e.source, "to": e.target, "conditional": bool(e.conditional)}
+            for e in graph.edges
+        ],
+    }
+    return json.dumps(data, indent=2)
+
+
 class _NullStatus(StatusWriter):
     def __init__(self, *_: Any) -> None:  # no file
         pass

@@ -1,0 +1,98 @@
+{
+  "workflow": "agentshield-pipeline",
+  "engine": "langgraph",
+  "nodes": [
+    {
+      "id": "__start__"
+    },
+    {
+      "id": "recon"
+    },
+    {
+      "id": "attack"
+    },
+    {
+      "id": "execute"
+    },
+    {
+      "id": "judge"
+    },
+    {
+      "id": "defend"
+    },
+    {
+      "id": "approve"
+    },
+    {
+      "id": "retest"
+    },
+    {
+      "id": "report"
+    },
+    {
+      "id": "__end__"
+    }
+  ],
+  "edges": [
+    {
+      "from": "__start__",
+      "to": "recon",
+      "conditional": false
+    },
+    {
+      "from": "approve",
+      "to": "report",
+      "conditional": true
+    },
+    {
+      "from": "approve",
+      "to": "retest",
+      "conditional": true
+    },
+    {
+      "from": "attack",
+      "to": "execute",
+      "conditional": false
+    },
+    {
+      "from": "defend",
+      "to": "approve",
+      "conditional": true
+    },
+    {
+      "from": "defend",
+      "to": "report",
+      "conditional": true
+    },
+    {
+      "from": "execute",
+      "to": "judge",
+      "conditional": false
+    },
+    {
+      "from": "judge",
+      "to": "defend",
+      "conditional": true
+    },
+    {
+      "from": "judge",
+      "to": "report",
+      "conditional": true
+    },
+    {
+      "from": "recon",
+      "to": "attack",
+      "conditional": false
+    },
+    {
+      "from": "retest",
+      "to": "report",
+      "conditional": false
+    },
+    {
+      "from": "report",
+      "to": "__end__",
+      "conditional": false
+    }
+  ]
+}

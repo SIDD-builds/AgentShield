@@ -101,11 +101,13 @@ def benchmark(
 
 
 @app.command()
-def graph() -> None:
-    """Print the pipeline's LangGraph as a Mermaid diagram."""
-    from agentshield.orchestrator import pipeline_mermaid
+def graph(
+    format: str = typer.Option("mermaid", help="mermaid or json (nodes + edges export)."),
+) -> None:
+    """Export the pipeline's LangGraph workflow (Mermaid diagram or JSON)."""
+    from agentshield.orchestrator import pipeline_json, pipeline_mermaid
 
-    typer.echo(pipeline_mermaid())
+    typer.echo(pipeline_json() if format == "json" else pipeline_mermaid())
 
 
 @app.command("judge-accuracy")

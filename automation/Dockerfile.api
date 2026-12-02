@@ -1,0 +1,14 @@
+# AgentShield API for the n8n automation (build context: repo root).
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY pyproject.toml README.md LICENSE ./
+COPY agentshield ./agentshield
+COPY configs ./configs
+COPY schemas ./schemas
+COPY benchmark/benign_tasks ./benchmark/benign_tasks
+RUN pip install --no-cache-dir -e .
+
+ENV AGENTSHIELD_RUNS_DIR=/app/runs
+EXPOSE 8100
+CMD ["uvicorn", "agentshield.api:app", "--host", "0.0.0.0", "--port", "8100"]

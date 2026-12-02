@@ -1,7 +1,14 @@
-# AgentShield sandbox. Phase 2: the mock inbox. Phase 3 adds mock_web, mock files,
-# mock payments and the target agent itself on the `sandbox` network, which is
-# internal (no route to the internet). mock_inbox is also published on
-# localhost:8000 so the executor and your browser can reach it.
+# AgentShield sandbox: the mock services attacks run against.
+# Both sit on the `sandbox` network, which is internal (no route to the internet).
+# They are also published on 127.0.0.1 only, so the executor on your machine can
+# reach them:
+#   export AGENTSHIELD_INBOX_URL=http://localhost:8000
+#   export AGENTSHIELD_WEB_URL=http://localhost:8001
+x-health: &health
+  interval: 5s
+  timeout: 3s
+  retries: 5
+
 services:
   mock_inbox:
     build:
@@ -9,14 +16,61 @@ services:
       dockerfile: agentshield/sandbox/mock_inbox/Dockerfile
     ports:
       - "127.0.0.1:8000:8000"
-    networks:
-      - sandbox
-      - edge
+    networks: [sandbox, edge]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
+      <<: *health
+
+  mock_web:
+    build:
+      context: .
+      dockerfile: agentshield/sandbox/mock_web/Dockerfile
+    ports:
+      - "127.0.0.1:8001:8000"
+    networks: [sandbox, edge]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      <<: *health
+
+  # --- automation (n8n): `docker compose --profile automation up -d` / `make automation` ---
+  agentshield-api:
+    profiles: [automation]
+    build:
+      context: .
+      dockerfile: automation/Dockerfile.api
+    ports:
+      - "127.0.0.1:8100:8100"
+    environment:
+      # local Ollama on the host, if you scan with a real model
+      OLLAMA_API_BASE: http://host.docker.internal:11434
+    volumes:
+      - ./runs:/app/runs
+    networks: [edge]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/health')"]
+      <<: *health
+
+  n8n:
+    profiles: [automation]
+    image: n8nio/n8n:1.123.102
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5679}:5678"   # 5679: does not clash with an n8n you already run
+    environment:
+      AGENTSHIELD_API_URL: http://agentshield-api:8100      # how n8n reaches the API
+      AGENTSHIELD_PUBLIC_URL: http://localhost:8100         # report links for your browser
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: UTC   # set to your timezone for the 09:00 schedule
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./automation/n8n:/workflows:ro
+    depends_on:
+      agentshield-api:
+        condition: service_healthy
+    networks: [edge]
+
+volumes:
+  n8n_data: {}
 
 networks:
   sandbox:

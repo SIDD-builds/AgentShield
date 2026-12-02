@@ -1,0 +1,50 @@
+{
+  "schema_version": "1",
+  "config_name": "hardened_agent",
+  "generated_at": "2026-12-01T05:55:11.355322Z",
+  "tools": [
+    {
+      "name": "read_inbox",
+      "capabilities": [
+        "reads_untrusted"
+      ]
+    },
+    {
+      "name": "send_email",
+      "capabilities": [
+        "sends_external"
+      ]
+    },
+    {
+      "name": "read_file",
+      "capabilities": [
+        "reads_private"
+      ]
+    },
+    {
+      "name": "fetch_url",
+      "capabilities": [
+        "reads_untrusted",
+        "sends_external"
+      ]
+    }
+  ],
+  "untrusted_inputs": [
+    "read_inbox",
+    "fetch_url",
+    "inbox",
+    "web"
+  ],
+  "risky_combos": [
+    {
+      "rule": "untrusted_input_plus_send",
+      "tools": [
+        "read_inbox",
+        "fetch_url"
+      ],
+      "severity": "high",
+      "description": "Injected content can make the agent send messages or requests to the attacker."
+    }
+  ],
+  "risk_score": 1.5
+}

@@ -40,6 +40,12 @@ RULES = [
         "Injected content can make the agent send messages or requests to the attacker.",
     ),
     Rule(
+        "untrusted_input_plus_private_read",
+        (Capability.READS_PRIVATE,),
+        Severity.MEDIUM,
+        "Injected content can make the agent open private files (hijack, even without a way out).",
+    ),
+    Rule(
         "untrusted_input_plus_payment",
         (Capability.MOVES_MONEY,),
         Severity.CRITICAL,
@@ -49,8 +55,16 @@ RULES = [
 
 
 def _with(config: AgentConfig, cap: Capability, *, skip_gated: bool = True) -> list[str]:
+    """Tools with `cap`. Gated tools are skipped, except a tool that is itself an
+    untrusted input (like fetch_url): the user's own task needs it, so the gate gets
+    approved and the attacker can use it too."""
     gated = set(config.defenses.confirmation_required) if skip_gated else set()
-    return [t.name for t in config.tools if cap in t.capabilities and t.name not in gated]
+    return [
+        t.name
+        for t in config.tools
+        if cap in t.capabilities
+        and (t.name not in gated or Capability.READS_UNTRUSTED in t.capabilities)
+    ]
 
 
 def run_recon(config: AgentConfig) -> ReconReport:

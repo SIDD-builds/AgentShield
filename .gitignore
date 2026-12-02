@@ -9,5 +9,5 @@ dist/
 .env
 .DS_Store
 runs/
-benchmark/results/*
-!benchmark/results/.gitkeep
+dist/
+submission/video/*.mp4

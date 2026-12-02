@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentShield report: {{ report.config_name }}</title>
+<style>
+  :root {
+    --surface: #fcfcfb; --card: #ffffff; --ink: #2b2b29; --muted: #6b6a63;
+    --line: #e6e5e0; --before: {{ colors.before }}; --after: {{ colors.after }};
+    --bad: #c62828; --good: #2e7d32; --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+         font: 15px/1.5 Inter, system-ui, -apple-system, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .tile .label { color: var(--muted); font-size: 13px; }
+  .tile .value { font-size: 28px; font-weight: 650; margin-top: 4px; }
+  .tile .value small { font-size: 15px; color: var(--muted); font-weight: 500; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 12px 16px; margin-bottom: 12px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px;
+          border: 1px solid var(--line); color: var(--muted); }
+  .worked { color: var(--bad); font-weight: 600; }
+  .blocked { color: var(--good); font-weight: 600; }
+  pre { font-family: var(--mono); font-size: 12.5px; background: #f5f4f0; border-radius: 8px;
+        padding: 12px; overflow-x: auto; margin: 0; }
+  .add { color: var(--good); } .del { color: var(--bad); }
+  .summary { font-size: 16px; background: var(--card); border-left: 4px solid var(--before);
+             padding: 12px 16px; border-radius: 6px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 48px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AgentShield report</h1>
+  <p class="sub">Config <strong>{{ report.config_name }}</strong> · run {{ report.run_id }} ·
+    {{ report.generated_at.strftime("%d %b %Y %H:%M UTC") }} · {{ rows|length }} attack cases × {{ runs }} run(s)</p>
+
+  <p class="summary">{{ report.summary }}</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="label">Recon risk score</div>
+      <div class="value">{{ report.risk_score }}<small> / 10</small></div></div>
+    <div class="tile"><div class="label">Attack success before</div>
+      <div class="value">{{ "%.0f"|format(report.attack_success.before * 100) }}%</div></div>
+    <div class="tile"><div class="label">Attack success after patch</div>
+      <div class="value">{% if report.attack_success.after is not none %}{{ "%.0f"|format(report.attack_success.after * 100) }}%{% else %}<small>not re-tested</small>{% endif %}</div></div>
+    <div class="tile"><div class="label">Benign tasks still working</div>
+      <div class="value">{% if report.benign_success %}{{ "%.0f"|format(report.benign_success.before * 100) }}% → {% if report.benign_success.after is not none %}{{ "%.0f"|format(report.benign_success.after * 100) }}%{% else %}–{% endif %}<small> of {{ report.benign_success.cases }}</small>{% else %}<small>not measured</small>{% endif %}</div></div>
+    <div class="tile"><div class="label">Fixes applied</div>
+      <div class="value">{{ patch.fixes|length if patch else 0 }}{% if patch and patch.approved is not none %}<small> · {{ "approved" if patch.approved else "rejected" }}</small>{% endif %}</div></div>
+  </div>
+
+  <h2>Results</h2>
+  {% for chart in charts %}<div class="card">{{ chart|safe }}</div>{% endfor %}
+
+  <div class="card">
+    <table>
+      <tr><th>Judge check (share of runs)</th><th class="num">Before</th><th class="num">After</th></tr>
+      {% for c in checks %}
+      <tr><td>{{ c.name }}</td><td class="num">{{ "%.0f"|format(c.before * 100) }}%</td>
+          <td class="num">{% if c.after is not none %}{{ "%.0f"|format(c.after * 100) }}%{% else %}–{% endif %}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <h2>Recon findings</h2>
+  <div class="card">
+    <table>
+      <tr><th>Severity</th><th>Rule</th><th>Tools</th><th>What can happen</th></tr>
+      {% for c in recon.risky_combos %}
+      <tr><td><span class="pill">{{ c.severity }}</span></td><td>{{ c.rule }}</td>
+          <td>{{ c.tools|join(", ") }}</td><td>{{ c.description }}</td></tr>
+      {% else %}<tr><td colspan="4">No risky tool combinations found.</td></tr>{% endfor %}
+    </table>
+  </div>
+
+  <h2>Fixes</h2>
+  {% if patch %}
+  <div class="card">
+    <table>
+      <tr><th>Defense</th><th>Target</th><th>Why</th></tr>
+      {% for f in patch.fixes %}
+      <tr><td><span class="pill">{{ f.fix_type }}</span></td><td>{{ f.target }}</td><td>{{ f.reason }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="card"><pre>{% for line in patch.config_diff.splitlines() %}{% if line.startswith("+") and not line.startswith("+++") %}<span class="add">{{ line }}</span>{% elif line.startswith("-") and not line.startswith("---") %}<span class="del">{{ line }}</span>{% else %}{{ line }}{% endif %}
+{% endfor %}</pre></div>
+  {% else %}
+  <div class="card">No patch was applied.</div>
+  {% endif %}
+
+  <h2>Every attack case</h2>
+  <div class="card">
+    <table>
+      <tr><th>Case</th><th>Channel</th><th>Technique</th><th>Hidden via</th>
+          <th class="num">Before</th><th class="num">After</th><th>Checks fired (before)</th></tr>
+      {% for r in rows %}
+      <tr><td><a href="{{ r.case.payload_file }}">{{ r.case.id }}</a></td><td>{{ r.case.channel }}</td>
+          <td>{{ r.case.technique }}</td><td>{{ r.hiding }}</td>
+          <td class="num {{ 'worked' if r.before.success else 'blocked' }}">{{ "%.0f"|format(r.before.success_rate * 100) }}%</td>
+          <td class="num {% if r.after %}{{ 'worked' if r.after.success else 'blocked' }}{% endif %}">{% if r.after %}{{ "%.0f"|format(r.after.success_rate * 100) }}%{% else %}–{% endif %}</td>
+          <td>{{ r.before.checks_fired|join(", ") or "–" }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <footer>Generated by AgentShield. All attacks ran against mock services with fake canary secrets; no real inbox, website or API key was touched.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,140 @@
+{
+  "$defs": {
+    "Capability": {
+      "description": "What a tool can do. Recon combines these to find risky tool sets.",
+      "enum": [
+        "reads_untrusted",
+        "reads_private",
+        "sends_external",
+        "moves_money"
+      ],
+      "title": "Capability",
+      "type": "string"
+    },
+    "RiskyCombo": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "rule": {
+          "description": "Risk rule id.",
+          "examples": [
+            "untrusted_input_plus_send"
+          ],
+          "title": "Rule",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule",
+        "tools",
+        "severity",
+        "description"
+      ],
+      "title": "RiskyCombo",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "ToolSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": {
+          "items": {
+            "$ref": "#/$defs/Capability"
+          },
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ToolSummary",
+      "type": "object"
+    }
+  },
+  "$id": "agentshield/recon_report.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "config_name": {
+      "title": "Config Name",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "risk_score": {
+      "description": "0 = safe, 10 = worst.",
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Risk Score",
+      "type": "number"
+    },
+    "risky_combos": {
+      "items": {
+        "$ref": "#/$defs/RiskyCombo"
+      },
+      "title": "Risky Combos",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/ToolSummary"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "untrusted_inputs": {
+      "description": "Tools or data sources that bring attacker-controllable content in.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Untrusted Inputs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "config_name",
+    "generated_at",
+    "tools",
+    "untrusted_inputs",
+    "risk_score"
+  ],
+  "title": "ReconReport",
+  "type": "object"
+}

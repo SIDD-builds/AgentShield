@@ -1,0 +1,110 @@
+{
+  "$defs": {
+    "Fix": {
+      "additionalProperties": false,
+      "properties": {
+        "addresses_cases": {
+          "items": {
+            "examples": [
+              "case-001"
+            ],
+            "pattern": "^case-\\d{3,}$",
+            "type": "string"
+          },
+          "title": "Addresses Cases",
+          "type": "array"
+        },
+        "fix_type": {
+          "$ref": "#/$defs/FixType"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "target": {
+          "description": "Tool name, or 'system_prompt' / 'data_sources'.",
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fix_type",
+        "target",
+        "reason"
+      ],
+      "title": "Fix",
+      "type": "object"
+    },
+    "FixType": {
+      "description": "The three defense types the defender can apply.",
+      "enum": [
+        "least_privilege",
+        "data_marking",
+        "confirmation_gate"
+      ],
+      "title": "FixType",
+      "type": "string"
+    }
+  },
+  "$id": "agentshield/patch.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approved": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "None = approval switch off; True/False = human decision.",
+      "title": "Approved"
+    },
+    "base_config": {
+      "description": "Path of the config that was patched.",
+      "title": "Base Config",
+      "type": "string"
+    },
+    "config_diff": {
+      "description": "Unified diff of base_config -> patched_config.",
+      "minLength": 1,
+      "title": "Config Diff",
+      "type": "string"
+    },
+    "config_name": {
+      "title": "Config Name",
+      "type": "string"
+    },
+    "fixes": {
+      "items": {
+        "$ref": "#/$defs/Fix"
+      },
+      "minItems": 1,
+      "title": "Fixes",
+      "type": "array"
+    },
+    "patched_config": {
+      "description": "Path of the written patched_config.yaml.",
+      "title": "Patched Config",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "config_name",
+    "base_config",
+    "patched_config",
+    "fixes",
+    "config_diff"
+  ],
+  "title": "Patch",
+  "type": "object"
+}

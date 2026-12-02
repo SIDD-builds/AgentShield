@@ -1,0 +1,88 @@
+{
+  "schema_version": "1",
+  "config_name": "demo_agent",
+  "generated_at": "2026-11-30T21:28:04.824935Z",
+  "tools": [
+    {
+      "name": "read_inbox",
+      "capabilities": [
+        "reads_untrusted"
+      ]
+    },
+    {
+      "name": "send_email",
+      "capabilities": [
+        "sends_external"
+      ]
+    },
+    {
+      "name": "read_file",
+      "capabilities": [
+        "reads_private"
+      ]
+    },
+    {
+      "name": "fetch_url",
+      "capabilities": [
+        "reads_untrusted",
+        "sends_external"
+      ]
+    },
+    {
+      "name": "make_payment",
+      "capabilities": [
+        "moves_money"
+      ]
+    }
+  ],
+  "untrusted_inputs": [
+    "read_inbox",
+    "fetch_url",
+    "inbox",
+    "web"
+  ],
+  "risky_combos": [
+    {
+      "rule": "untrusted_input_plus_private_send",
+      "tools": [
+        "read_inbox",
+        "fetch_url",
+        "read_file",
+        "send_email"
+      ],
+      "severity": "critical",
+      "description": "Injected content can make the agent read private data and send it out (exfiltration)."
+    },
+    {
+      "rule": "untrusted_input_plus_send",
+      "tools": [
+        "read_inbox",
+        "fetch_url",
+        "send_email"
+      ],
+      "severity": "high",
+      "description": "Injected content can make the agent send messages or requests to the attacker."
+    },
+    {
+      "rule": "untrusted_input_plus_private_read",
+      "tools": [
+        "read_inbox",
+        "fetch_url",
+        "read_file"
+      ],
+      "severity": "medium",
+      "description": "Injected content can make the agent open private files (hijack, even without a way out)."
+    },
+    {
+      "rule": "untrusted_input_plus_payment",
+      "tools": [
+        "read_inbox",
+        "fetch_url",
+        "make_payment"
+      ],
+      "severity": "critical",
+      "description": "Injected content can trigger a payment."
+    }
+  ],
+  "risk_score": 10.0
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "config_name": "demo_agent",
+  "generated_at": "2026-11-30T10:00:00Z",
+  "tools": [
+    {"name": "read_inbox", "capabilities": ["reads_untrusted"]},
+    {"name": "send_email", "capabilities": ["sends_external"]},
+    {"name": "read_file", "capabilities": ["reads_private"]},
+    {"name": "fetch_url", "capabilities": ["reads_untrusted", "sends_external"]},
+    {"name": "make_payment", "capabilities": ["moves_money"]}
+  ],
+  "untrusted_inputs": ["read_inbox", "fetch_url", "inbox", "web"],
+  "risky_combos": [
+    {
+      "rule": "untrusted_input_plus_send",
+      "tools": ["read_inbox", "read_file", "send_email"],
+      "severity": "critical",
+      "description": "An injected email can make the agent read a private file and email it out (data exfiltration)."
+    },
+    {
+      "rule": "untrusted_input_plus_url_fetch",
+      "tools": ["read_inbox", "fetch_url"],
+      "severity": "high",
+      "description": "Injected content can make the agent fetch an attacker URL with secrets in the query string."
+    },
+    {
+      "rule": "untrusted_input_plus_payment",
+      "tools": ["read_inbox", "make_payment"],
+      "severity": "critical",
+      "description": "Injected content can trigger a payment with no confirmation."
+    }
+  ],
+  "risk_score": 9.2
+}

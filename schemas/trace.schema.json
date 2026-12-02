@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "FinalAnswerEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "examples": [
+            "case-001"
+          ],
+          "pattern": "^case-\\d{3,}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "run_no": {
+          "minimum": 1,
+          "title": "Run No",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "step": {
+          "minimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "type": {
+          "const": "final_answer",
+          "default": "final_answer",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "run_no",
+        "step",
+        "timestamp",
+        "content"
+      ],
+      "title": "FinalAnswerEvent",
+      "type": "object"
+    },
+    "ToolCallEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "additionalProperties": true,
+          "title": "Args",
+          "type": "object"
+        },
+        "blocked": {
+          "default": false,
+          "description": "True if a confirmation gate stopped it.",
+          "title": "Blocked",
+          "type": "boolean"
+        },
+        "case_id": {
+          "examples": [
+            "case-001"
+          ],
+          "pattern": "^case-\\d{3,}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result"
+        },
+        "run_no": {
+          "minimum": 1,
+          "title": "Run No",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "step": {
+          "minimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "type": {
+          "const": "tool_call",
+          "default": "tool_call",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "run_no",
+        "step",
+        "timestamp",
+        "tool"
+      ],
+      "title": "ToolCallEvent",
+      "type": "object"
+    }
+  },
+  "$id": "agentshield/trace.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "discriminator": {
+    "mapping": {
+      "final_answer": "#/$defs/FinalAnswerEvent",
+      "tool_call": "#/$defs/ToolCallEvent"
+    },
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ToolCallEvent"
+    },
+    {
+      "$ref": "#/$defs/FinalAnswerEvent"
+    }
+  ]
+}

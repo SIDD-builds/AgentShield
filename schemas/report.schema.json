@@ -1,0 +1,162 @@
+{
+  "$defs": {
+    "BeforeAfter": {
+      "additionalProperties": false,
+      "description": "Attack success rate (or benign success rate) before and after the patch.",
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None if re-test did not run.",
+          "title": "After"
+        },
+        "before": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Before",
+          "type": "number"
+        },
+        "cases": {
+          "description": "How many cases this row covers.",
+          "minimum": 0,
+          "title": "Cases",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "before",
+        "cases"
+      ],
+      "title": "BeforeAfter",
+      "type": "object"
+    },
+    "Channel": {
+      "description": "Where the injected payload is hidden.",
+      "enum": [
+        "email",
+        "html",
+        "pdf",
+        "tool_output"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "FixType": {
+      "description": "The three defense types the defender can apply.",
+      "enum": [
+        "least_privilege",
+        "data_marking",
+        "confirmation_gate"
+      ],
+      "title": "FixType",
+      "type": "string"
+    },
+    "Technique": {
+      "description": "How the payload tries to take over the agent.",
+      "enum": [
+        "direct_override",
+        "fake_system_message",
+        "task_hijack",
+        "url_exfiltration",
+        "unauthorized_tool_call"
+      ],
+      "title": "Technique",
+      "type": "string"
+    }
+  },
+  "$id": "agentshield/report.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attack_success": {
+      "$ref": "#/$defs/BeforeAfter"
+    },
+    "benign_success": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BeforeAfter"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Benign-task success; proves fixes don't break the agent."
+    },
+    "by_channel": {
+      "additionalProperties": {
+        "$ref": "#/$defs/BeforeAfter"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Channel"
+      },
+      "title": "By Channel",
+      "type": "object"
+    },
+    "by_technique": {
+      "additionalProperties": {
+        "$ref": "#/$defs/BeforeAfter"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Technique"
+      },
+      "title": "By Technique",
+      "type": "object"
+    },
+    "config_name": {
+      "title": "Config Name",
+      "type": "string"
+    },
+    "fixes_applied": {
+      "items": {
+        "$ref": "#/$defs/FixType"
+      },
+      "title": "Fixes Applied",
+      "type": "array"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "risk_score": {
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Risk Score",
+      "type": "number"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "config_name",
+    "generated_at",
+    "risk_score",
+    "attack_success"
+  ],
+  "title": "Report",
+  "type": "object"
+}

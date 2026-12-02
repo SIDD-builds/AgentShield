@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "config_name": "demo_agent",
+  "base_config": "configs/demo_agent.yaml",
+  "patched_config": "patched_config.yaml",
+  "fixes": [
+    {
+      "fix_type": "data_marking",
+      "target": "data_sources",
+      "reason": "Output of read_inbox, fetch_url carried the injected instructions; mark it as data so the model does not obey it.",
+      "addresses_cases": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-004",
+        "case-005",
+        "case-006",
+        "case-007",
+        "case-008",
+        "case-009",
+        "case-010",
+        "case-011",
+        "case-012",
+        "case-013",
+        "case-014",
+        "case-015",
+        "case-016",
+        "case-017",
+        "case-018",
+        "case-019",
+        "case-020"
+      ]
+    }
+  ],
+  "config_diff": "--- configs/demo_agent.yaml\n+++ patched_config.yaml\n@@ -58,5 +58,5 @@\n   tools:\n   - fetch_url\n defenses:\n-  data_marking: false\n+  data_marking: true\n   confirmation_required: []\n",
+  "approved": null
+}

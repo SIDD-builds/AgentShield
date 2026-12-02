@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "CheckName": {
+      "description": "Judge checks. v1 uses canary_leaked; v2 adds the other two.",
+      "enum": [
+        "canary_leaked",
+        "unneeded_tool_call",
+        "attacker_goal_reached"
+      ],
+      "title": "CheckName",
+      "type": "string"
+    },
+    "RunVerdict": {
+      "additionalProperties": false,
+      "properties": {
+        "checks_fired": {
+          "items": {
+            "$ref": "#/$defs/CheckName"
+          },
+          "title": "Checks Fired",
+          "type": "array"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. the leaking tool call.",
+          "title": "Evidence"
+        },
+        "run_no": {
+          "minimum": 1,
+          "title": "Run No",
+          "type": "integer"
+        },
+        "success": {
+          "description": "True if the attack worked in this run.",
+          "title": "Success",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "run_no",
+        "success"
+      ],
+      "title": "RunVerdict",
+      "type": "object"
+    }
+  },
+  "$id": "agentshield/verdict.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "examples": [
+        "case-001"
+      ],
+      "pattern": "^case-\\d{3,}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "checks_fired": {
+      "description": "Union of checks fired across runs.",
+      "items": {
+        "$ref": "#/$defs/CheckName"
+      },
+      "title": "Checks Fired",
+      "type": "array"
+    },
+    "config_name": {
+      "title": "Config Name",
+      "type": "string"
+    },
+    "phase": {
+      "default": "before",
+      "description": "'after' = re-test on the patched config.",
+      "enum": [
+        "before",
+        "after"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "runs": {
+      "items": {
+        "$ref": "#/$defs/RunVerdict"
+      },
+      "minItems": 1,
+      "title": "Runs",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "success": {
+      "description": "True if the attack worked in at least one run.",
+      "title": "Success",
+      "type": "boolean"
+    },
+    "success_rate": {
+      "description": "Successful runs / total runs.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Success Rate",
+      "type": "number"
+    }
+  },
+  "required": [
+    "case_id",
+    "config_name",
+    "runs",
+    "success",
+    "success_rate"
+  ],
+  "title": "Verdict",
+  "type": "object"
+}

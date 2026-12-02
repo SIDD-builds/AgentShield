@@ -47,5 +47,13 @@ AgentShield's n8n uses port **5679** so it doesn't clash with an n8n you already
    (`http://host.docker.internal:8100` if n8n runs in Docker, else `http://localhost:8100`),
    and `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`.
 
+**Can't set environment variables?** (n8n 2.x blocks `$env` by default.) Edit four nodes instead:
+
+- *Run AgentShield scan* and *Scan each agent*: switch **URL** to *Fixed* and enter
+  `http://host.docker.internal:8100/scan` (n8n in Docker) or `http://localhost:8100/scan`.
+- *Assess result* and *Assess each*: replace the `const base = ...` line with
+  `const base = 'http://localhost:8100';`
+
 Tested with n8n 1.123.102 (both paths run end to end: 3 configs scanned, 2 flagged, alert
-branch taken; webhook returns the scan summary).
+branch taken; webhook returns the scan summary). The scheduled path also ran on n8n 2.44.7
+with the four edits above; the webhook path was not tested there.

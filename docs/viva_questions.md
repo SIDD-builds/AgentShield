@@ -71,8 +71,11 @@ Short, correct answers grounded in the code. Every team member should be able to
 
 ## Sandbox, target agent, executor (Soham)
 
-18. **What's in the sandbox?** Mock inbox, mock web server, in-memory files and payments; Docker
-    services on an internal network with no internet. Every request is logged.
+18. **What's in the sandbox?** Mock inbox, mock web server, in-memory files and payments. The
+    inbox and web server run in memory by default, or in Docker (`make demo-sandbox`). Every
+    request is logged. The agent runs in our own Python process, and the Docker services are not
+    cut off from the internet: safety comes from mock tools (none can reach a real inbox, site or
+    payment) and fake secrets.
 19. **Why a fresh world per run?** So one attack's side effects (sent emails, fetched URLs) can't
     affect another run. `World.fresh()`.
 20. **Why run each case 3 times?** LLM output is random; we report a success *rate*, not yes/no.

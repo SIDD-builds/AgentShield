@@ -12,7 +12,7 @@ run 3 times; the judge agrees with the hand labels on 19/20 traces (95%).
 | 3.2 | File builders for `.eml`, `.html`, `.pdf`, poisoned JSON, 10 hiding methods | Siddhanth | `agentshield/attack/builders/files.py` |
 | 3.3 | Attack generator aimed at the config's tools, optional LLM rewording | Siddhanth | `agentshield/attack/generator.py` |
 | 3.4 | LangGraph orchestrator with the approval pause before applying the patch | Siddhanth | `agentshield/orchestrator.py`, `docs/workflow/pipeline_graph.mmd` |
-| 3.5 | Full sandbox: mock web server (HTML/PDF/JSON), files, payments; internal network | Soham | `agentshield/sandbox/mock_web/`, `world.py`, `channels.py`, `docker-compose.yml` |
+| 3.5 | Full sandbox: mock web server (HTML/PDF/JSON), files, payments | Soham | `agentshield/sandbox/mock_web/`, `world.py`, `channels.py`, `docker-compose.yml` |
 | 3.6 | Fresh world per run, 3 runs per case by default | Soham | `agentshield/sandbox/executor.py` |
 | 3.7 | Judge v2: canary leaked, attacker goal reached, unneeded tool call | Soham | `agentshield/judge/judge.py` |
 | 3.8 | 20 hand-labelled traces + accuracy / precision / recall | Soham | `benchmark/judge_eval/`, `agentshield/judge/accuracy.py` |
@@ -59,7 +59,7 @@ looking at this set, so 95% is optimistic. Soham should review the labels in
 
 ## Guardrails and failure handling
 
-- **Sandbox:** mock inbox/web on an internal Docker network; only fake data and canaries.
+- **Sandbox:** mock inbox/web (in memory or in Docker); only mock tools, fake data and canaries.
 - **Schema validation** on every file passed between stages (unknown fields rejected).
 - **Confirmation gates** are answered by a *simulated user* who approves a gated call only
   if their own task needs that tool (pessimistic for the defense on purpose).

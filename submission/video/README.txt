@@ -1,1 +1,1 @@
-Put the recorded demo video(s) here as .mp4, then run: make submission TEAM=YourTeamName
+Demo video clips go here (.mov / .mp4). Git ignores them: the final video is shared by Google Drive link.

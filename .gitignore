@@ -11,3 +11,4 @@ dist/
 runs/
 dist/
 submission/video/*.mp4
+submission/video/*.mov

@@ -1,7 +1,8 @@
 # AgentShield sandbox: the mock services attacks run against.
-# Both sit on the `sandbox` network, which is internal (no route to the internet).
-# They are also published on 127.0.0.1 only, so the executor on your machine can
-# reach them:
+# They are published on 127.0.0.1 only, so the executor on your machine can reach them.
+# That needs the normal `edge` network as well as the internal `sandbox` one, so the
+# containers are NOT cut off from the internet. Safety comes from mock tools and fake
+# secrets. The target agent runs in the AgentShield process, not in these containers.
 #   export AGENTSHIELD_INBOX_URL=http://localhost:8000
 #   export AGENTSHIELD_WEB_URL=http://localhost:8001
 x-health: &health

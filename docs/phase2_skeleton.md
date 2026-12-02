@@ -59,5 +59,5 @@ or larger) for the benchmark.
 - Only the `email` channel is planted; HTML/PDF/tool output raise `NotImplementedError` (3.5).
 - Defender v1 is blunt: it removes *all* unneeded tools (4 of 5 on the demo agent) (3.10, 3.11).
 - Execution is in-process by default; `AGENTSHIELD_INBOX_URL=http://localhost:8000`
-  switches the inbox to the Docker mock. The agent itself moves into the sandbox in 3.5.
+  switches the inbox to the Docker mock. The agent itself runs in the AgentShield process.
 - No `run_status.json` yet (3.9), no approval pause (3.4), benign-task success not measured (4.3).

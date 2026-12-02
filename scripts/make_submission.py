@@ -43,7 +43,7 @@ make ui                        # Streamlit UI at http://localhost:8501
 ```
 
 Dependencies are in `pyproject.toml`; the Docker sandbox is `docker-compose.yml`.
-Key docs: README.md, docs/demo_and_testing.md, docs/phase4_evaluate.md.
+Key docs: README.md, docs/guides/demo_and_testing.md, docs/design/phase4_evaluate.md.
 """
 
 

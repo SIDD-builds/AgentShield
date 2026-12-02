@@ -14,7 +14,7 @@ help:
 	@echo "make demo      - full pipeline on demo_agent.yaml, offline (scripted model)"
 	@echo "make demo-llm  - full pipeline with the real LLM from .env, 3 runs per case"
 	@echo "make demo-sandbox - offline demo against the docker mock services (run make up first)"
-	@echo "make judge-accuracy - judge vs the 20 hand-labelled traces"
+	@echo "make judge-accuracy - judge vs the 20 labelled traces (AI-drafted labels)"
 	@echo "make graph     - print the pipeline graph (Mermaid)"
 	@echo "make ui        - open the Streamlit UI (Start, Live run, Results, Benchmark)"
 	@echo "make api       - AgentShield HTTP API on :8100 (what n8n calls)"

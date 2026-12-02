@@ -23,12 +23,12 @@ Everyone must be able to:
 
 ## 5.6 Dry-run viva (~30 minutes)
 
-1. One person plays the examiner with `docs/viva_questions.md`, picking questions from a
+1. One person plays the examiner with `docs/viva/viva_questions.md`, picking questions from a
    module that is **not** the answerer's own. Rotate the examiner every 10 minutes.
 2. Two minutes per question, no notes, laptop allowed only for "show me" questions.
 3. Score each answer: **2** correct and clear · **1** partly · **0** wrong or "ask X".
 4. Any 0: the owner re-explains it, and the question goes back in the pool for next round.
-5. Finish with a timed run of the 3-minute demo (`docs/demo_script.md`).
+5. Finish with a timed run of the 3-minute demo (`docs/guides/demo_script.md`).
 
 | Round | Examiner | Answerer | Module asked | Score (/10) |
 |---|---|---|---|---|

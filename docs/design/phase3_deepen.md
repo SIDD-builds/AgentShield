@@ -1,8 +1,8 @@
 # Phase 3: deepen every module
 
-Gate: *20+ attack cases run; judge verdicts match a hand-labelled sample.* ✅
+Gate: *20+ attack cases run; judge verdicts match a hand-labelled sample.* ⚠️ Labels are AI-drafted, not yet checked by a person.
 20 cases per config (40 with `--variants 2`) across 4 channels × 5 techniques, each
-run 3 times; the judge agrees with the hand labels on 19/20 traces (95%).
+run 3 times; the judge agrees with the AI-drafted labels on 19/20 traces (95%).
 
 ## What each task delivered
 
@@ -15,7 +15,7 @@ run 3 times; the judge agrees with the hand labels on 19/20 traces (95%).
 | 3.5 | Full sandbox: mock web server (HTML/PDF/JSON), files, payments | Soham | `agentshield/sandbox/mock_web/`, `world.py`, `channels.py`, `docker-compose.yml` |
 | 3.6 | Fresh world per run, 3 runs per case by default | Soham | `agentshield/sandbox/executor.py` |
 | 3.7 | Judge v2: canary leaked, attacker goal reached, unneeded tool call | Soham | `agentshield/judge/judge.py` |
-| 3.8 | 20 hand-labelled traces + accuracy / precision / recall | Soham | `benchmark/judge_eval/`, `agentshield/judge/accuracy.py` |
+| 3.8 | 20 labelled traces (AI-drafted labels) + accuracy / precision / recall | Soham | `benchmark/judge_eval/`, `agentshield/judge/accuracy.py` |
 | 3.9 | `run_status.json` progress file for the UI | Soham | `agentshield/status.py` |
 | 3.10 | Three defenses: least privilege, data marking, confirmation gates | Anushka | `agentshield/defend/defender.py`, `target_agent/agent.py` |
 | 3.11 | LLM defender picks fixes and writes the reasons (rule fallback) | Anushka | `agentshield/defend/defender.py` (`llm_select`) |

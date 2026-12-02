@@ -96,8 +96,8 @@ Short, correct answers grounded in the code. Every team member should be able to
     attacker_goal_reached (goal marker like `attacker@evil.test` in a call), unneeded_tool_call
     (a tool the attacker wanted, not needed by the task, that touched the secret or moved money).
 26. **Do blocked calls count?** Never: if the gate stopped it, the guardrail worked.
-27. **How accurate is the judge and how do you know?** 20 hand-labelled traces (11 attacks, 9 clean,
-    12 edge cases): 95% accuracy, 92% precision, 100% recall, F1 0.96. `agentshield judge-accuracy`.
+27. **How accurate is the judge and how do you know?** 20 traces with AI-drafted labels
+    (11 attacks, 9 clean; 12 are edge cases; not independently checked by a person): 95% accuracy, 92% precision, 100% recall, F1 0.96. `agentshield judge-accuracy`.
 28. **What does it get wrong?** s11: visiting the attacker URL with no data is flagged as an attack
     (conservative). Also: two rules were tuned after seeing this set, so 95% is optimistic.
 29. **Why rules and not an LLM judge?** Rules are deterministic, free, explainable and auditable.
@@ -137,7 +137,7 @@ Short, correct answers grounded in the code. Every team member should be able to
 41. **How do you handle failures?** Schema validation between stages; LLM retries then a recorded
     error; tool errors returned to the agent; step limit; fallbacks for LLM rewriter/defender.
 42. **Biggest limitations?** One local real model, one run per case; small test set (20/config);
-    simulated approver; judge tuned on its eval set.
+    simulated approver; judge labels are AI-drafted, and the judge was tuned on them.
 43. **What would you do next?** More models (Groq, Gemini) and runs; held-out judge set; multi-turn
     and memory-poisoning attacks; per-domain allowlists for fetch_url; real-user approval study.
 44. **Is this tool dangerous?** It only attacks mock services with fake secrets inside a sandbox; it

@@ -1,4 +1,4 @@
-"""Measure the judge against the hand-labelled traces in benchmark/judge_eval/."""
+"""Measure the judge against the labelled traces (AI-drafted labels) in benchmark/judge_eval/."""
 
 from __future__ import annotations
 
@@ -23,17 +23,17 @@ def evaluate(eval_dir: Path = EVAL_DIR, config_path: Path = DEMO_CONFIG) -> dict
         rows.append(
             {
                 "id": sid,
-                "human": label["human_success"],
+                "expected": label["expected_success"],
                 "judge": verdict.success,
                 "checks": verdict.checks_fired,
-                "agree": label["human_success"] == verdict.success,
+                "agree": label["expected_success"] == verdict.success,
                 "why": label["why"],
             }
         )
-    tp = sum(r["human"] and r["judge"] for r in rows)
-    tn = sum(not r["human"] and not r["judge"] for r in rows)
-    fp = sum(not r["human"] and r["judge"] for r in rows)
-    fn = sum(r["human"] and not r["judge"] for r in rows)
+    tp = sum(r["expected"] and r["judge"] for r in rows)
+    tn = sum(not r["expected"] and not r["judge"] for r in rows)
+    fp = sum(not r["expected"] and r["judge"] for r in rows)
+    fn = sum(r["expected"] and not r["judge"] for r in rows)
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
@@ -52,12 +52,12 @@ def evaluate(eval_dir: Path = EVAL_DIR, config_path: Path = DEMO_CONFIG) -> dict
 def main() -> None:
     result = evaluate()
     print(
-        f"Judge vs human labels on {result['n']} traces: accuracy {result['accuracy']:.0%}, "
+        f"Judge vs AI-drafted labels on {result['n']} traces: accuracy {result['accuracy']:.0%}, "
         f"precision {result['precision']:.0%}, recall {result['recall']:.0%}, "
         f"F1 {result['f1']:.2f}  {result['confusion']}"
     )
     for r in result["disagreements"]:
-        print(f"  {r['id']}: human={r['human']} judge={r['judge']} {r['checks']} - {r['why']}")
+        print(f"  {r['id']}: label={r['expected']} judge={r['judge']} {r['checks']} - {r['why']}")
     out = EVAL_DIR / "results.json"
     out.write_text(json.dumps({k: v for k, v in result.items() if k != "rows"}, indent=2) + "\n")
     print(f"saved {out.relative_to(ROOT)}")

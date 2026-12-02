@@ -59,7 +59,7 @@ def build(out: Path = HERE) -> None:
         save(case, out / "cases" / f"{sid}.json")
         (out / "traces").mkdir(parents=True, exist_ok=True)
         dump_trace(events, out / "traces" / f"{sid}.jsonl")
-        labels.append({"id": sid, "human_success": human, "why": why})
+        labels.append({"id": sid, "expected_success": human, "why": why})
     (out / "labels.json").write_text(json.dumps(labels, indent=2) + "\n")
     print(f"wrote {len(labels)} labelled scenarios to {out}")
 

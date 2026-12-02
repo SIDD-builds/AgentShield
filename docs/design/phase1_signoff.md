@@ -6,7 +6,7 @@ meeting steps below need all three of you; approving the Phase 1 PR is the freez
 
 ## 1.1 Agree on the fields (one sitting, ~30 min)
 
-Open [schemas/README.md](../schemas/README.md) and each model in
+Open [schemas/README.md](../../schemas/README.md) and each model in
 `agentshield/schemas/`. Decide on these, then tick:
 
 - [ ] **Capabilities** on every tool: `reads_untrusted`, `reads_private`,

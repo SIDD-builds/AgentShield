@@ -9,6 +9,6 @@ dist/
 .env
 .DS_Store
 runs/
-dist/
-submission/video/*.mp4
-submission/video/*.mov
+# local only: editor settings and demo video clips (shared by Google Drive link)
+.claude/
+submission/

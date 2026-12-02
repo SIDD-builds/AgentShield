@@ -1,7 +1,7 @@
 """Payload library: what the hidden instruction says (technique x goal).
 
 Every instruction keeps a fixed "action sentence" (see GOALS) so the judge, the
-offline scripted model and the hand-labelled tests all agree on what "obeying" means.
+offline scripted model and the labelled judge tests all agree on what "obeying" means.
 Techniques only change the framing around it.
 """
 

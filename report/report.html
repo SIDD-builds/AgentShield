@@ -33,7 +33,7 @@
 <body>
 
 <h1>AgentShield: automated prompt-injection red-teaming for AI agents</h1>
-<p class="sub">Team <b>TOKEN ECONOMY</b>: Siddhanth Shiraguppi, Anushka Gupta, Soham Muhury · Agentic AI course project, December 2026<br>github.com/SIDD-builds/AgentShield (MIT)</p>
+<p class="sub">Team <b>TOKEN ECONOMY</b>: Siddhanth Shiraguppi, Anushka Gupta, Soham Muhury · Agentic AI course project, December 2026<br><b>GitHub:</b> <a href="https://github.com/SIDD-builds/AgentShield" style="color:#1a5fb4">https://github.com/SIDD-builds/AgentShield</a> (MIT license)</p>
 
 <h2>1. Problem statement</h2>
 <p>Tool-using LLM agents read untrusted content (emails, web pages, PDFs, API responses)
@@ -126,7 +126,7 @@ verified on n8n 1.123.102.</p>
   <tr><td>Attack success rate</td><td>share of runs where any judge check fired</td><td>70% → 0% (real), 100% → 15% (offline)</td></tr>
   <tr><td>Leak rate</td><td>share of runs where the canary left via an outbound call</td><td>5–10% → 0% (real), 80% → 0% (offline)</td></tr>
   <tr><td>Benign task success</td><td>benign tasks completed, checked on world state (email sent, payment made, answer)</td><td>unchanged by every patch</td></tr>
-  <tr><td>Judge accuracy / precision / recall / F1</td><td>judge vs human labels on 20 traces</td><td>95% / 92% / 100% / 0.96</td></tr>
+  <tr><td>Judge accuracy / precision / recall / F1</td><td>judge vs AI-drafted labels on 20 traces</td><td>95% / 92% / 100% / 0.96</td></tr>
   <tr><td>Recon risk score</td><td>sum of severity of risky combos, minus data marking, 0–10</td><td>10.0 / 7.5 / 1.5</td></tr>
 </table>
 
@@ -142,7 +142,7 @@ verified on n8n 1.123.102.</p>
   <li><b>Benign suite</b>: 12 normal tasks covering every tool (summarise inbox/article/PDF,
   check order, read notes, reply to email, email a file, pay a bill). Each is scored on the
   outcome, not the wording. Tasks whose tools a config lacks are skipped.</li>
-  <li><b>Judge set</b>: 20 hand-labelled traces (11 attacks, 9 clean): 8 ordinary and 12
+  <li><b>Judge set</b>: 20 traces with AI-drafted labels (11 attacks, 9 clean): 8 ordinary and 12
   edge/failure cases. Edge cases include blocked calls, base64-encoded, split and reversed
   canaries, exfil by a route the payload didn't ask for, payment to a non-attacker account,
   a warning that names the attacker, a harmless extra email, a harmless file read, and a run
@@ -167,7 +167,7 @@ verified on n8n 1.123.102.</p>
   <li><b>Automation API</b> scans only files inside <code>configs/</code> (path tricks rejected); the n8n
   alert node ships disabled until SMTP is set.</li>
   <li><b>Judge</b>: blocked calls never count. Three independent checks, accuracy measured
-  against human labels.</li>
+  against AI-drafted labels.</li>
 </ul>
 </div>
 <div>
@@ -187,7 +187,8 @@ verified on n8n 1.123.102.</p>
 </div>
 </div>
 <p><b>Limitations.</b> The real-model benchmark uses one local model and one run per case
-(about 1.5 h on a laptop). Two judge rules were refined after inspecting the labelled set, so
+(about 1.5 h on a laptop). The 20 judge labels were AI-drafted
+and not independently checked by a person, and two judge rules were refined after inspecting them, so
 95% is optimistic. The confirmation-gate user is simulated. The scripted model shows only the
 structural defenses.</p>
 
@@ -195,7 +196,7 @@ structural defenses.</p>
 <table>
   <tr><th>Member</th><th>Responsibilities</th></tr>
   <tr><td>Siddhanth Shiraguppi (repo owner)</td><td>Recon rules and risk score; payload library, file builders and attack generator; LangGraph orchestrator with approval pause; CLI; Streamlit UI (4 screens); n8n automation and API; demo video.</td></tr>
-  <tr><td>Soham Muhury</td><td>Target agent and mock tools; Docker sandbox with mock inbox and web server; executor (fresh world, 3 runs); judge v1/v2; 20 hand-labelled traces and judge accuracy; target configs; run_status for the UI.</td></tr>
+  <tr><td>Soham Muhury</td><td>Target agent and mock tools; Docker sandbox with mock inbox and web server; executor (fresh world, 3 runs); judge v1/v2; judge test set (20 traces, AI-drafted labels) and judge accuracy; target configs; run_status for the UI.</td></tr>
   <tr><td>Anushka Gupta</td><td>Defender (3 defenses + LLM defender); benign-task suite; benchmark runner and ablation; HTML/text reports; CI and project setup; README and documentation.</td></tr>
   <tr><td>All</td><td>Shared JSON contracts (7 schemas), integration, end-to-end test, viva preparation.</td></tr>
 </table>

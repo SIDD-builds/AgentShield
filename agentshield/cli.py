@@ -112,7 +112,7 @@ def graph(
 
 @app.command("judge-accuracy")
 def judge_accuracy() -> None:
-    """Score the judge against the hand-labelled traces in benchmark/judge_eval/."""
+    """Score the judge against the labelled traces (AI-drafted labels) in benchmark/judge_eval/."""
     from agentshield.judge.accuracy import main
 
     main()

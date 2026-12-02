@@ -43,7 +43,7 @@ Real model (qwen2.5-coder 7B via Ollama, 1 run per case), all three defenses:
 | hardened_agent | 1.5 | 0% (nothing to fix) | 0% | 90% |
 
 Ablation on demo_agent, real model: least privilege alone 70%, data marking alone 30%,
-confirmation gates alone 10%, all three **0%**. The judge agrees with hand labels on 19 of
+confirmation gates alone 10%, all three **0%**. The judge agrees with AI-drafted labels on 19 of
 20 traces (95%, recall 100%). Offline (deterministic) numbers and every table:
 [docs/design/phase4_evaluate.md](docs/design/phase4_evaluate.md) · raw outputs in `benchmark/results/`.
 

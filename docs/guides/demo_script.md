@@ -31,7 +31,7 @@ make ui                   # http://localhost:8501
 | 2:05–2:30 | Results screen: KPIs and charts | "After the patch, attacks drop from 100% to 15%, leaks to zero, and every normal task still works." |
 | 2:30–2:50 | Benchmark screen (qwen run) | "On a real model, qwen 7B: 70% of attacks worked; after the patch, zero. Data marking alone halves them; gates matter most." |
 | (optional +15 s) | n8n at http://localhost:5679: the AgentShield workflow, click *Test workflow* | "It also runs on its own: n8n scans every agent each morning and alerts us if one is vulnerable." |
-| 2:50–3:00 | Terminal: `agentshield judge-accuracy` | "And we checked the judge: it agrees with human labels 95% of the time. AgentShield: open source, one config in, a hardened agent out." |
+| 2:50–3:00 | Terminal: `agentshield judge-accuracy` | "And we checked the judge: it agrees with our AI-drafted labels 95% of the time. AgentShield: open source, one config in, a hardened agent out." |
 
 ## Backup take (CLI only, no UI, no network)
 

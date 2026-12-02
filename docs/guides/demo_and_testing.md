@@ -53,7 +53,7 @@ If anything fails, run `make test`; the failing test names the stage.
    *Approve and re-test*.
 6. **Results (40 s).** Results screen: attack success 100% → 15%, normal tasks still 100%,
    charts, fixes with reasons. Then the Benchmark screen: real-model numbers and the ablation.
-7. **Trust (20 s).** `agentshield judge-accuracy`: the judge agrees with human labels 95%.
+7. **Trust (20 s).** `agentshield judge-accuracy`: the judge agrees with AI-drafted labels 95%.
 
 Record with QuickTime (File → New Screen Recording), 1080p, terminal font size 18+.
 Keep `make demo` (offline) as the backup take in case the network or API fails.
